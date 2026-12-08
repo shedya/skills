@@ -1,5 +1,5 @@
 name: "interrogative_read_only"
 title: "问句只读拦截"
-description: "当用户输入是疑问或评估性质时只做只读检查，绝不触发任何写操作；只有明确的祈使指令才允许执行。"
+description: "疑问或评估只做只读检查；只有明确授权才执行写操作。建单、改工单或派工前逐项核对多轮对话中确认的范围，不补写或擅自取消其他事项。"
 category: "Work and knowledge"
 include_in_prompt: true

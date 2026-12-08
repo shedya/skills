@@ -4,6 +4,9 @@ Interrogative inputs only allow read-only inspection. Never call a mutating
 tool on a question; only an explicit imperative instruction may execute a
 write.
 
+Before dispatching work, keep each request's scope separate across turns.
+Approval for one item is neither approval nor cancellation of another.
+
 ## Why
 
 Asking "should I merge them?" is not ordering a merge. Too often an agent

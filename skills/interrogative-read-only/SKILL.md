@@ -1,6 +1,6 @@
 ---
 name: interrogative-read-only
-description: Interrogative inputs only allow read-only inspection. Never call a mutating tool on a question; only an explicit imperative instruction may execute a write.
+description: Keep questions read-only. Before creating or updating tickets, dispatching work, or making other changes, require explicit authorization and preserve the confirmed scope of each request across turns.
 ---
 
 # Interrogative Inputs Are Read-Only
@@ -33,9 +33,17 @@ description: Interrogative inputs only allow read-only inspection. Never call a 
 - A lone 行 only counts as agreement when it directly answers my immediately preceding proposal. A 行 that follows a status report does not count as an execution order.
 - A question itself never counts as an instruction. 都合吗 is asking, not ordering.
 
+## Reconcile scope before dispatching work
+
+- Use the surrounding conversation to identify what the user is referring to. Track each item separately by project and by object or scenario: its requested outcome, confirmed constraints, open details, and authorization to act. Keep the user's decisions separate from your proposals and guesses.
+- Apply corrections, approvals, and exclusions only to the item and detail they address. Changing project scope or order does not change the intended behavior; rejecting a detail does not cancel the item. Approval for one item neither approves nor cancels another. Preserve earlier decisions and permissions unless the user changes them.
+- Before writing a ticket or sending a handoff, check its scope and acceptance criteria against the user's decisions. Never turn an assumption into a requirement or exclusion. If current behavior may already meet the requirement, verify it read-only instead of assuming a change is needed or declaring it unnecessary.
+- Ask one focused question only if an unresolved detail would change the work. Do not ask the user to repeat a settled decision or frame the question around an unconfirmed solution. Hold the affected item; proceed with other items only if they can be dispatched independently and are authorized.
+- If work was already dispatched with the wrong scope, identify the mismatch and check the existing ticket and work before creating a replacement. Correct only what the user authorized; do not cancel unrelated work to repair the mistake.
+
 ## Self-check before any write
 
-- Before calling any write tool, state which user message authorizes it, quoting the original words.
+- Before calling any write tool, state which user message authorizes the exact action and scope, quoting the original words.
 - If the authorizing message is a question, stop and answer instead.
 - This check applies to every write, including labels, comments, status changes, and DMs. There is no "just a quick write" exception.
 

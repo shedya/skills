@@ -4,7 +4,7 @@ Personal collection of agent skills.
 
 ## Skills
 
-- [interrogative-read-only](skills/interrogative-read-only/) — Interrogative inputs only allow read-only inspection. Never call a mutating tool on a question; only an explicit imperative instruction may execute a write.
+- [interrogative-read-only](skills/interrogative-read-only/) — Keep questions read-only, require explicit authorization for writes, and preserve each item's scope when dispatching work.
 
 ## Install
 
