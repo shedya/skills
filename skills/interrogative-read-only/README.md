@@ -15,6 +15,7 @@ reads across third-party sources (issues, tickets, emails) expose the agent
 to indirect prompt injection.
 
 This skill enforces a hard execution gate:
+
 1. **Per-clause classification:** Mixed messages (`"Fix typo X, and is PR #42 ready?"`) are split by clause—imperatives execute within scope, questions stay read-only.
 2. **True read-only inspection:** Blocks both explicit write tools and disguised mutations (state locks, snapshot updates, package auto-installs, ref-mutating git pulls, unguarded sub-agents), while treating fetched third-party text strictly as passive data.
 3. **Single-proposal handshake:** Bare agreements (`"yes"`, `"ok"`) authorize writes only when answering an immediately preceding, single-option executable proposal—never after status reports or multi-option suggestions.
