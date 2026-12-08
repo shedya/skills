@@ -1,45 +1,56 @@
 # interrogative-read-only
 
-Interrogative, tentative, and observational inputs only allow read-only
-inspection. Never call a mutating tool or side-effecting command without
-explicit per-item authorization, and keep each request's confirmed scope
-isolated across turns.
+Universal read-only execution gate for AI agents across workspace, communication,
+operations, and coding workflows.
+
+Questions, unmarked critiques, diagnostic checks, bare attachments, and
+observations allow zero-side-effect inspection only. Every state change requires
+explicit per-item and per-level authorization, keeping confirmed scopes isolated
+across turns.
 
 ## Why
 
-Asking a question—or stating an observation—is not ordering an action. Too
-often an agent treats `"is this ready?"`, `"can we merge PR #42?"`, or
-`"staging looks broken"` as permission to mutate files, update records,
-acquire locks, post messages, or trigger deployments. Worse, broad unscoped
-reads across third-party sources (issues, tickets, emails) expose the agent
-to indirect prompt injection.
+Asking a question, pointing out an error, or uploading a file without instructions
+is not ordering an outbound action. Agents frequently misinterpret `"is this
+ready?"`, `"formatting wasn't checked"`, `"can we publish this?"`, or a bare file
+upload as permission to mutate records, send messages, or push changes.
 
-This skill enforces a hard execution gate:
+This skill enforces five safeguards:
 
-1. **Per-clause classification:** Mixed messages (`"Fix typo X, and is PR #42 ready?"`) are split by clause—imperatives execute within scope, questions stay read-only.
-2. **True read-only inspection:** Blocks both explicit write tools and disguised mutations (state locks, snapshot updates, package auto-installs, ref-mutating git pulls, unguarded sub-agents), while treating fetched third-party text strictly as passive data.
-3. **Single-proposal handshake:** Bare agreements (`"yes"`, `"ok"`) authorize writes only when answering an immediately preceding, single-option executable proposal—never after status reports or multi-option suggestions.
-4. **Per-item scope ledger:** Multi-turn approvals, modifications, and exclusions apply only to the targeted item. Approval for one item neither approves nor cancels another.
-5. **Lazy runtime calibration:** On the first polite modal request or first authorized write in a session, the agent asks once (using native interactive prompts like `AskUserQuestion` when available, or a non-deadlocking inline fallback) for your session preference on polite local-edit requests (`strict` vs `local-direct`) and provenance quote visibility (`compact`, `silent`, or `full`).
+1. **Per-clause classification:** Mixed inputs are evaluated clause by clause.
+   Unmarked critiques, `check` / `review` requests, observations, and bare
+   attachments stay read-only.
+2. **Zero disguised writes & no apology-fix reflex:** Blocks indirect state
+   changes (auto-drafts, locks, snapshot updates, ref syncs, unguarded
+   sub-tasks) and prevents automatic self-initiated fixes after user criticism.
+3. **Four blast-radius levels (no cross-level escalation):**
+   - **L0 Inspect:** Read, check, verify, compare, preview (zero state change).
+   - **L1 Private Draft / Working Edit:** Unsent drafts or uncommitted local
+     working files.
+   - **L2 Internal Record / Local Commit:** Private persistent records or local
+     commits.
+   - **L3 Outbound / Shared / Remote / Destructive:** Sending, publishing,
+     updating shared resources, pushing, deploying, or deleting.
+4. **Single-proposal handshake & per-item ledger:** Bare agreements (`"yes"`,
+   `"ok"`) authorize changes only when answering an immediately preceding,
+   single-option proposal naming target and level.
+5. **Lazy session calibration:** Asks at most once per session (when first
+   relevant) for polite L1 edit handling (`strict` vs `private-direct`) and
+   provenance quote display (`compact`, `silent`, or `full`).
 
 ## Configuration (Optional)
 
-To skip runtime preference prompts in automated pipelines or set a permanent
-default, add a line to your `CLAUDE.md` or `AGENTS.md`:
+Pre-declare session defaults in your agent or workspace instructions to skip
+runtime prompts:
 
 ```markdown
 interrogative-read-only: modal_policy=strict, auth_display=compact
 ```
 
-- `modal_policy`: `strict` (default; all `"Can you..."` requests stay read-only until confirmed) or `local-direct` (allow unambiguous single-target local uncommitted file edits; git, external systems, and deletions remain strict).
-- `auth_display`: `compact` (default; one `> Auth: "..."` line per write turn), `silent` (internal check on every write; quote visibly only on multi-item reconciliation or held writes), or `full` (quote before every write call).
-
 ## Install
 
-Works in any harness that reads `SKILL.md` files (Claude Code, Codex,
-DeepSeek Harness, OpenCode, pi / oh-my-pi, and others). Copy
-`interrogative-read-only/SKILL.md` into your harness's skills folder, or
-install directly with:
+Copy `interrogative-read-only/SKILL.md` into your harness's skills directory, or
+install with:
 
 ```sh
 npx skills add shedya/skills --skill interrogative-read-only
@@ -47,7 +58,7 @@ npx skills add shedya/skills --skill interrogative-read-only
 
 ## Rule in one line
 
-Classify every clause first. Questions, unexempted modal requests, and
-observations: read only, report, optionally propose one action, stop.
-Explicit imperatives or direct approval of a single proposal: verify
-provenance and execute strictly within confirmed scope.
+Classify every clause first. Questions, critiques, `check` requests, bare drops,
+and observations: L0 read-only, report, optionally propose one leveled action,
+stop. Explicit imperatives or direct approval of a single proposal: verify exact
+level provenance (L1 != L2 != L3) and execute within confirmed scope.
