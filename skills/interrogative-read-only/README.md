@@ -9,12 +9,12 @@ Approval for one item is neither approval nor cancellation of another.
 
 ## Why
 
-Asking "should I merge them?" is not ordering a merge. Too often an agent
-treats a question ("can this be merged?", "what's the status?") as
-permission to run `git merge`, change issue status, post comments, or message
-other agents. This skill draws the line: questions get read-only checks and
-a report, then stop. Execution waits for an explicit imperative ("execute
-the merge", "merge them", "send it") or a yes to a proposed action.
+Asking a question is not ordering an action. Too often an agent treats a
+question ("is this ready?", "what's the status?") as permission to execute
+the change, update a record, post a message, or notify someone else. This
+skill draws the line: questions get read-only checks and a report, then
+stop. Execution waits for an explicit imperative or a yes to a proposed
+action.
 
 ## Install
 
