@@ -1,0 +1,5 @@
+name: "code_simplify"
+title: "代码精简与消融重构"
+description: "按未提交代码、当前分支或整个项目三档范围执行零回归的代码审查与精简重构：以 UX/DX/AX 价值为导向，结合消融实验、现有生态与标准库复用、类型推导、架构分层与长文件拆分、显式状态机替代布尔标志位、惯用错误处理及前端视图与用户文案清理，并在涉及对外契约、资金风控隔离或动态调用时先标风险不硬删。"
+category: "Software development"
+include_in_prompt: false
